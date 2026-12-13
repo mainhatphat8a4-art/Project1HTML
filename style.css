@@ -1,0 +1,436 @@
+/* Penny - Ngân sách & Tiết kiệm */
+
+/* Cài đặt chung cho cả trang */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', Arial, sans-serif;
+  background-color: #F4EDDA;
+  color: #3B2A16;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Ô nhập liệu */
+input, select {
+  font-family: inherit;
+  font-size: 15px;
+  color: #3B2A16;
+  background-color: #FFFBEC;
+  border: 1.5px solid #E4D5B2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  width: 100%;
+  height: 48px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #C9862F;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8A7554;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Icon */
+svg.ic {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Lúc mới mở trang thì ẩn trang Tiết kiệm,
+   bấm menu thì JavaScript sẽ hiện trang tương ứng */
+#page-tietkiem {
+  display: none;
+}
+
+/* Thanh menu bên trái */
+.sidebar {
+  width: 272px;
+  background: linear-gradient(180deg, #5E4B26, #463619);
+  padding: 26px 16px 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px 22px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 175%;
+  height: 175%;
+  object-fit: cover;
+  transform: translate(-21%, -24%);
+  display: block;
+}
+
+.wordmark {
+  font-family: 'Pacifico', cursive;
+  color: #EFBE5A;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Tên nhóm trong menu, ví dụ: CHUNG, TIỀN BẠC */
+.nav-sec {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #D9A94F;
+  text-transform: uppercase;
+  padding: 18px 12px 6px;
+  border-top: 1px solid rgba(217, 169, 79, 0.28);
+  margin-top: 8px;
+}
+
+/* Từng mục trong menu */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 12px;
+  width: calc(100% - 12px);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #CBB98F;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Mục đang được chọn */
+.nav-item.active {
+  background-color: #7A683A;
+  color: #FFF6DE;
+  font-weight: 800;
+  border: 1px solid rgba(239, 190, 90, 0.55);
+  box-shadow: inset 4px 0 0 #EFBE5A;
+}
+
+/* Hộp người dùng ở cuối menu */
+.side-user {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+.side-user .logo {
+  width: 40px;
+  height: 40px;
+}
+
+.side-user .nm {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFF6DE;
+}
+
+.side-user .st {
+  font-size: 13px;
+  color: #C9B489;
+}
+
+/* Phần nội dung chính, chừa chỗ cho thanh menu */
+.main {
+  margin-left: 272px;
+  padding: 30px 34px 44px;
+}
+
+/* Tiêu đề trang */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.topbar h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.topbar .sub {
+  color: #8A7554;
+  font-size: 15px;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.topbar .sub svg {
+  width: 18px;
+  height: 18px;
+}
+
+.topbar .sp {
+  flex: 1;
+}
+
+/* Ba nút tròn ở góc phải */
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: #FFFDF4;
+  border: 1.5px solid #E4D5B2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A5A2B;
+  flex-shrink: 0;
+}
+
+.icon-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Thẻ nội dung */
+.card {
+  background-color: #FFFDF4;
+  border: 1.5px solid #E4D5B2;
+  border-radius: 22px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card h3 svg {
+  width: 20px;
+  height: 20px;
+  color: #8A5A2B;
+}
+
+.card .hint {
+  font-size: 15px;
+  color: #8A7554;
+  margin-top: 12px;
+  line-height: 1.55;
+}
+
+.card .field {
+  margin-top: 20px;
+}
+
+/* Khoảng trống này đẩy nút bấm xuống cuối thẻ */
+.card .grow {
+  flex: 1;
+}
+
+/* Chiều cao các thẻ giống bản thiết kế */
+#page-ngansach .card {
+  min-height: 320px;
+}
+
+#page-tietkiem .card.plan {
+  min-height: 292px;
+}
+
+#page-tietkiem .card.create {
+  min-height: 272px;
+}
+
+#page-tietkiem .card.goals {
+  min-height: 272px;
+}
+
+/* Hai ô nhập nằm cạnh nhau */
+.form-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.form-col {
+  flex: 1;
+}
+
+/* Nút bấm chính */
+.btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 28px;
+  border-radius: 14px;
+  background-color: #C9862F;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.small {
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  padding: 10px 20px;
+  font-size: 14.5px;
+}
+
+.btn.ghost {
+  background-color: #EFE5CB;
+  color: #3B2A16;
+}
+
+/* Dòng chữ nhỏ khi danh sách còn trống */
+.empty {
+  font-size: 15px;
+  color: #8A7554;
+  margin-top: 34px;
+  line-height: 1.6;
+}
+
+/* Một dòng trong danh sách hạn mức / mục tiêu */
+.row {
+  padding: 18px 0;
+  border-bottom: 1px solid #E4D5B2;
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row-head b {
+  font-size: 16px;
+}
+
+/* Nhãn số tiền còn lại / còn thiếu */
+.chip {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background-color: #F3E3BC;
+  color: #8A5A00;
+}
+
+/* Nút xóa */
+.del-btn {
+  color: #8A7554;
+  font-size: 16px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+/* Thanh tiến độ */
+.pbar {
+  height: 10px;
+  border-radius: 99px;
+  background-color: #EFE5CB;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.pbar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background-color: #C9862F;
+}
+
+/* Dòng số liệu dưới thanh tiến độ */
+.rowline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #8A7554;
+  margin-top: 10px;
+}
+
+.rowline b {
+  color: #3B2A16;
+}
+
+.row-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Màn hình hẹp thì thu nhỏ thanh menu */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 208px;
+    padding: 20px 10px 16px;
+  }
+
+  .main {
+    margin-left: 208px;
+    padding: 22px 18px 36px;
+  }
+
+  .wordmark {
+    font-size: 26px;
+  }
+
+  .nav-item {
+    font-size: 14px;
+    margin-left: 4px;
+    width: calc(100% - 4px);
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  #page-ngansach .card,
+  #page-tietkiem .card {
+    min-height: 0;
+  }
+}
