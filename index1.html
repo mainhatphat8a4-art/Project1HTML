@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penny</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+        <div class="sidebar">
+        <div class="logo"> Penny</div>
+
+        <p class="menu-title">CHUNG</p>
+        <div class="menu-item"> Tổng quan</div>
+
+        <p class="menu-title">THỜI GIAN</p>
+        <div class="menu-item"> Lịch học & Pomodoro</div>
+
+        <p class="menu-title">TIỀN BẠC</p>
+        <div class="menu-item active"> Chi tiêu</div>
+        <div class="menu-item"> Ngân sách</div>
+        <div class="menu-item"> Tiết kiệm</div>
+
+        <p class="menu-title">BÁO CÁO</p>
+        <div class="menu-item"> Thống kê</div>
+
+        <p class="menu-title">HỆ THỐNG</p>
+        <div class="menu-item">Cài đặt</div>
+
+        <div class="profile">
+            <span>logo*</span>
+            <div>
+                <b>Bạn</b>
+                <small>Sinh viên...</small>
+            </div>
+        </div>
+    </div>
+    <!-- Nội dung chính -->
+    <main class="main">
+
+        <header>
+            <div>
+                <h2>Chi tiêu</h2>
+                <p>Quản lí chi tiêu của bạn</p>
+            </div>
+
+            <div class="header-icons">
+                <button>♧</button>
+                <button>☾</button>
+                <button>⚙</button>
+            </div>
+        </header>
+
+        <!-- Thống kê -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <p>Số tiền còn lại</p>
+                <h2 class="gold">0đ</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Tổng thu</p>
+                <h2 class="green">0đ</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Tổng chi</p>
+                <h2 class="red">0đ</h2>
+            </div>
+
+
+
+            
+
+        </section>
+
+        <!-- Ghi giao dịch -->
+        <section class="transaction">
+
+            <h3>Ghi giao dịch mới</h3>
+
+            <div class="transaction-tabs">
+                <button class="tab">＋ Tiền thu vào</button>
+                <button class="tab selected">Khoản chi</button>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Số tiền</label>
+                    <input type="number" placeholder="Nhập số tiền">
+                </div>
+
+                <div class="form-group">
+                    <label>Danh mục</label>
+                    <select>
+                        <option>🍜 Ăn uống</option>
+                        <option>🛍 Mua sắm</option>
+                        <option>🚗 Đi lại</option>
+                        <option>📚 Học tập</option>
+                        <option>🎮 Giải trí</option>
+                        <option>Khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ghi chú</label>
+                    <input type="text" placeholder="Nhập ghi chú">
+                </div>
+
+                <div class="form-group">
+                    <label>Ngày</label>
+                    <input type="date">
+                </div>
+
+            </div>
+
+            <button class="save-button">Lưu giao dịch</button>
+
+        </section>
+
+        <!-- Lịch sử giao dịch -->
+        <section class="history">
+
+            <div class="history-header">
+                <h3>Lịch sử giao dịch</h3>
+
+                <div class="filter">
+                    <button class="filter-active">Tất cả</button>
+                    <button>Tiền vào</button>
+                    <button>Tiền ra</button>
+                </div>
+            </div>
+
+            <p class="empty">Chưa có giao dịch nào.</p>
+
+        </section>
+
+    </main>
+
+    
+</body>
+</html>
