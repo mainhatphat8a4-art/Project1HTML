@@ -13,11 +13,14 @@ body {
 /* SIDEBAR */
 .sidebar {
     width: 230px;
-    height: 1200px;
+    height: 100vh;
+    min-height: 700px;
+    flex-shrink: 0;
     background-color: #5C3D1E;
     color: #e9dfbf;
     padding: 15px 10px;
-    position: relative;
+    position: sticky;
+    top: 0;
 }
 
 .logo {
@@ -36,12 +39,24 @@ body {
     letter-spacing: 1px;
 }
 
+
 .menu-item {
+    display: block;
     padding: 9px 7px;
     font-size: 11px;
     border-radius: 6px;
     cursor: pointer;
     margin-bottom: 3px;
+    color: #e9dfbf;
+    text-decoration: none;
+    border: 1px solid transparent;
+    line-height: 1.25;
+}
+
+.menu-item:visited,
+.menu-item:active {
+    color: #e9dfbf;
+    text-decoration: none;
 }
 
 .menu-item:hover,
@@ -49,13 +64,15 @@ body {
     background: #8b7439;
     color: white;
     border: 1px solid #d5b75f;
+    text-decoration: none;
 }
-/* PROFILE */
+
+/* PROFILE - giữ kiểu khung tài khoản gốc */
 .profile {
     position: absolute;
     bottom: 15px;
     left: 10px;
-    width: 136px;
+    width:  calc(100% - 20px);
     background: #74623b;
     padding: 10px;
     border-radius: 9px;
@@ -64,6 +81,7 @@ body {
     gap: 8px;
     font-size: 11px;
 }
+
 .profile small {
     display: block;
     font-size: 12px;
@@ -278,178 +296,7 @@ header p {
     color: #8d8572;
     margin-top: 27px;
 }
-/* TRANG LỊCH HỌC */
 
-/* POMODORO */
-.pomodoro {
-    background: #fffdf4;
-    border: 1px solid #e9e1cf;
-    border-radius: 16px;
-    height: 238px;
-    padding: 16px;
-    position: relative;
-    margin-bottom: 10px;
-}
-
-.pomodoro-title h3 {
-    font-size: 13px;
-}
-
-.pomodoro-title p {
-    font-size: 10px;
-    color: #968c75;
-    margin: 5px 0;
-    max-width: 230px;
-}
-
-.pomodoro-note {
-    position: absolute;
-    right: 8%;
-    top: 58px;
-    font-size: 10px;
-    color: #968c75;
-}
-
-.timer {
-    display: flex;
-    justify-content: center;
-    margin-top: -32px;
-}
-
-.timer-circle {
-    width: 150px;
-    height: 150px;
-    border: 7px solid #e2ad49;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: #fffdf4;
-}
-
-.timer-circle h1 {
-    font-size: 30px;
-    color: #40351e;
-}
-
-.timer-circle p {
-    font-size: 10px;
-    color: #958a72;
-    margin-top: 5px;
-}
-
-.timer-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.timer-buttons button {
-    width: 100px;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #d9c9a5;
-    background: #fffaf0;
-    color: #69502b;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.timer-buttons button:first-child {
-    background: #c78932;
-    color: white;
-    border-color: #c78932;
-}
-
-/* FORM LỊCH HỌC */
-.schedule-forms {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-.form-card {
-    background: #fffdf4;
-    border: 1px solid #e9e1cf;
-    border-radius: 16px;
-    padding: 16px;
-}
-
-.form-card h3 {
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.form-card label {
-    display: block;
-    font-size: 10px;
-    color: #746b55;
-    margin: 9px 0 4px;
-}
-
-.form-card input,
-.form-card select {
-    width: 100%;
-    height: 27px;
-    border: 1px solid #e6decb;
-    border-radius: 7px;
-    padding: 5px 8px;
-    background: #faf7eb;
-    font-size: 10px;
-    color: #514832;
-    outline: none;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-}
-
-.form-button {
-    width: 100%;
-    padding: 8px;
-    margin-top: 9px;
-    background: #c78932;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.form-button:hover,
-.save-button:hover {
-    background: #ad7226;
-}
-
-/* DANH SÁCH MÔN HỌC VÀ DEADLINE */
-.schedule-list,
-.deadline-list {
-    background: #fffdf4;
-    border: 1px solid #e9e1cf;
-    border-radius: 16px;
-    padding: 16px;
-    min-height: 88px;
-    margin-bottom: 8px;
-}
-
-.schedule-list h3,
-.deadline-list h3 {
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.schedule-list p,
-.deadline-list p {
-    font-size: 11px;
-    color: #918873;
-}
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
