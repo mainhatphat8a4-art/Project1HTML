@@ -1,0 +1,379 @@
+
+:root {
+  --sidebar-width: 240px;
+
+  --bg: #f5eddb;
+  --surface: #fffdf5;
+  --border: #ecdfbc;
+  --text: #3d2a18;
+  --text-muted: #8f7650;
+  --brown: #6b4226;
+  --bar-empty: #e9dab0;
+  --income: #32a85a;
+  --expense: #e0483c;
+  --primary: #c87b2e;
+  --primary-hover: #b06a23;
+  --soft: #e8c87c;
+  --soft-hover: #dfba65;
+  --danger: #c0504d;
+  --danger-hover: #a8403d;
+}
+
+*, *::before, *::after { 
+    box-sizing: border-box;
+ }
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, p {
+     margin: 0;
+     }
+
+button { 
+    font: inherit; 
+    cursor: pointer;
+ }
+
+button:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 2px;
+}
+
+.icon {
+    width: 20px; 
+    height: 20px; 
+    flex: none;
+     color: var(--brown); 
+    }
+
+
+.app { 
+    display: flex; 
+    min-height: 100vh; 
+}
+
+
+
+.main { 
+    flex: 1;
+     min-width: 0;
+      padding: 28px 28px 40px;
+     }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.page-header h1 { 
+    font-size: 26px; 
+    line-height: 1.3; 
+    font-weight: 800; 
+}
+.page-header p {
+     margin-top: 4px;
+      font-size: 14px; 
+      color: var(--text-muted);
+     }
+
+.header-actions { 
+    display: flex; 
+    gap: 12px;
+ }
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.icon-btn:hover { 
+    background: #fbf3dc; 
+}
+
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 26px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-card {
+     display: flex; 
+     flex-direction: column; 
+     min-height: 800px; 
+    }
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.legend {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--income);
+}
+
+.legend li.expense::before {
+     background: var(--expense); 
+    }
+
+
+.chart {
+  --plot-height: 420px;
+  display: flex;
+  justify-content: center;
+  margin: auto 0 130px;
+  padding: 0;
+  list-style: none;
+}
+
+.chart li {
+  flex: 0 1 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chart--week li { 
+    flex-basis: 52px;
+ }
+
+.value {
+     margin-bottom: 14px; 
+    }
+
+.bars {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 2px solid var(--border);
+}
+
+.bar {
+  width: 19px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar-empty);
+}
+
+.chart--week .bar { 
+    width: 26px; 
+}
+
+
+.bar.has-data { background: var(--primary); }
+.bar.has-data.income { background: var(--income); }
+.bar.has-data.expense { background: var(--expense); }
+
+.label { margin-top: 10px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+.settings { 
+    display: flex;
+     flex-direction: column;
+      gap: 16px; 
+    }
+
+.section-title { 
+    padding-left: 56px; 
+    font-size: 16px; 
+    font-weight: 700;
+ }
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.account-card { 
+    padding: 33px 42px 33px 78px; 
+}
+.account-info { 
+    display: flex; 
+    align-items: center;
+     gap: 4px; color: 
+     var(--text-muted);
+     }
+
+.card .hint {
+  margin: 10px 0 22px;
+  padding-left: 28px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.indented {
+     padding-left: 34px;
+     }
+.setting-row + .setting-row { 
+    margin-top: 14px;
+ }
+.backup-card { 
+    padding-bottom: 36px;
+ }
+
+.help-list { 
+    margin-top: 10px; 
+    font-size: 14px; 
+    line-height: 1.55; 
+}
+.help-list p + p, .help-list p + .setting-row { 
+    margin-top: 40px; 
+}
+
+.danger-card {
+     padding-bottom: 72px;
+     }
+.danger-card .setting-row {
+     margin-top: 10px; 
+    }
+
+
+.btn {
+  flex: none;
+  width: 222px;
+  height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: var(--danger-hover); }
+
+.btn-logout {
+  width: 174px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--soft);
+}
+
+.btn-logout:hover { 
+    background: var(--soft-hover);
+ }
+.btn-logout .icon {
+     color: inherit;
+     }
+
+#cai-dat{
+    margin-top: 40px;
+}
+@media (max-width: 1100px) {
+  .stats-grid { 
+    grid-template-columns: 1fr;
+ }
+  .chart-card { 
+    min-height: 520px;
+ }
+  .chart {
+     --plot-height: 280px;
+      margin-bottom: 40px; 
+    }
+}
+
+@media (max-width: 720px) {
+  .sidebar-slot {
+     display: none; 
+    }
+  .main { 
+    padding: 20px 16px;
+ }
+  .card {
+     padding: 18px 16px; 
+    }
+  .section-title, .indented, .card .hint {
+     padding-left: 0;
+     }
+  .setting-row {
+     flex-direction: column;
+      align-items: stretch;
+       gap: 10px;
+     }
+  .btn { 
+    width: 100%;
+ }
+  .legend {
+     gap: 16px;
+     }
+  .chart .bar {
+     width: 12px;
+     }
+  .chart--week .bar { 
+    width: 20px;
+ }
+}

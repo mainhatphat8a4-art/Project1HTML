@@ -1,12 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    
+
+  <div class="app">
+
+    <main class="main">
+        <div class="view" id="thong-ke">
+      <header class="page-header">
+        <div>
+          <h1>Thống kê</h1>
+          <p>Nhìn lại thời gian và tiền bạc</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" type="button"><img class="icon" src="icon-bell.svg" alt=""></button>
+          <button class="icon-btn" type="button" ><img class="icon" src="icon-moon.svg" alt=""></button>
+          <a class="icon-btn" href="#cai-dat" ><img class="icon" src="icon-gear.svg" alt=""></a>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2 class="card-title"><img class="icon" src="icon-bar.svg" alt="">Thu vs Chi 6 tháng gần nhất</h2>
+            <ul class="legend">
+              <li>Thu</li>
+              <li class="expense">Chi</li>
+            </ul>
+          </div>
+          <ul class="chart">
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T7</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T8</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T9</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T10</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T11</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+            <li>
+              <span class="value">0</span>
+              <div class="bars">
+                <div class="bar income" style="--v:0"></div>
+                <div class="bar expense" style="--v:0"></div>
+              </div>
+              <span class="label">T12</span>
+              <span class="sr-only">Thu 0, chi 0</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card chart-card">
+          <h2 class="card-title"><img class="icon" src="icon-clock.svg" alt="">Giờ học theo ngày trong tuần</h2>
+          <ul class="chart chart--week">
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T2</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T3</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T4</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T5</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T6</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">T7</span>
+            </li>
+            <li>
+              <span class="value">0p</span>
+              <div class="bars"><div class="bar" style="--v:0"></div></div>
+              <span class="label">CN</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      </div>
+
+      <div class="view" id="cai-dat">
+      <header class="page-header">
+        <div>
+          <h1>Cài đặt</h1>
+          <p>Tài khoản của bạn</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" type="button" aria-label="Thông báo"><img class="icon" src="icon-bell.svg" alt=""></button>
+          <button class="icon-btn" type="button" aria-label="Đổi giao diện sáng/tối"><img class="icon" src="icon-moon.svg" alt=""></button>
+          <a class="icon-btn" href="#cai-dat" aria-label="Cài đặt"><img class="icon" src="icon-gear.svg" alt=""></a>
+        </div>
+      </header>
+
+      <div class="settings">
+        <h2 class="section-title">Tài khoản</h2>
+
+        <section class="card account-card">
+          <div class="setting-row">
+            <p class="account-info"><img class="icon" src="icon-user.svg" alt="">Đăng xuất — Quay về màn hình đăng nhập, dữ liệu vẫn được giữ</p>
+            <button class="btn btn-logout" type="button"><img class="icon" src="icon-logout.svg" alt="">Đăng xuất</button>
+          </div>
+        </section>
+
+        <section class="card backup-card">
+          <h2 class="card-title"><img class="icon" src="icon-save.svg" alt="">Sao lưu &amp; khôi phục dữ liệu</h2>
+          <p class="hint">Dữ liệu Penny nằm trên trình duyệt này. Hãy xuất file sao lưu định kỳ để đổi máy hoặc xóa cache vẫn khôi phục được toàn bộ chi tiêu, lịch học và mục tiêu.</p>
+          <div class="setting-row indented">
+            <p>Xuất dữ liệu — Tải file sao lưu toàn bộ dữ liệu hiện tại</p>
+            <button class="btn btn-primary" type="button">Xuất file</button>
+          </div>
+          <div class="setting-row indented">
+            <p>Khôi phục dữ liệu — Nhập lại từ file sao lưu đã xuất trước đó</p>
+            <button class="btn btn-primary" type="button">Nhập file</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title"><img class="icon" src="icon-wrench.svg" alt="">Khắc phục sự cố</h2>
+          <div class="help-list">
+            <p>Dữ liệu biến mất — Kiểm tra bạn đang mở đúng trình duyệt và thiết bị đã dùng trước đây; nếu có file sao lưu, dùng mục Khôi phục dữ liệu ở trên.</p>
+            <p>Số liệu bị sai — Mở trang Chi tiêu hoặc Lịch học, xóa khoản/môn nhập sai rồi nhập lại; khoản vừa nhập nhanh có nút Hoàn tác ở Tổng quan.</p>
+            <p>Trang không tải hoặc hiển thị lạ — Tải lại trang; nếu vẫn lỗi, đóng rồi mở lại trình duyệt. Dữ liệu đã lưu không bị mất khi tải lại.</p>
+            <div class="setting-row">
+            <p>Báo lỗi / Góp ý — Mô tả lỗi bạn gặp, Penny sẽ sao chép nội dung để bạn gửi cho nhóm phát triển.</p>
+            <button class="btn btn-primary" type="button">Báo lỗi</button>
+          </div>
+          </div>
+        </section>
+
+        <section class="card danger-card">
+          <h2 class="card-title"><img class="icon" src="icon-trash.svg" alt="">Đặt lại dữ liệu</h2>
+          <div class="setting-row">
+            <p>Xóa toàn bộ dữ liệu — Xóa mọi giao dịch, lịch học, deadline, ngân sách và mục tiêu để bắt đầu lại. Không khôi phục được nếu chưa xuất file sao lưu.</p>
+            <button class="btn btn-danger" type="button">Đặt lại</button>
+          </div>
+        </section>
+      </div>
+      </div>
+
+    </main>
+  </div>
 </body>
 </html>
