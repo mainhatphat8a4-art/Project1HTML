@@ -53,12 +53,14 @@
                 <h2>Lịch học & Pomodoro</h2>
                 <p>Quản lí thời gian của bạn</p>
             </div>
-
-            <div class="header-icons">
-                <button>♧</button>
-                <button>☾</button>
-                <button>⚙</button>
+             <div class="header-icons">
+                <button type="button" id="btn-bell" title="Thông báo"><img src="Project1HTML/Project_1/icon-bell.png"><span id="badge" hidden></span></button> </button>
+                <button type="button" id="btn-theme" title="Sáng / Tối"><img src="Project1HTML/Project_1/icon-moon.png"></button>
+                <button type="button" id="btn-gear" title="Cài đặt"><img src="Project1HTML/Project_1/icon-gear.png"> </button>
+                <div id="panel" hidden></div>
             </div>
+
+        
         </header>
 
         <!-- POMODORO -->
@@ -171,9 +173,10 @@
 
                 <label>Nhắc tôi</label>
                 <select name="remind">
-                    <option>Trước 1 ngày - 07:00</option>
+                    <option>Trước 1 ngày</option>
                     <option>Trước 2 ngày</option>
                     <option>Trước 1 tuần</option>
+                    <option>Trước 2 tuần</option>
                 </select>
 
                 <button class="form-button">
