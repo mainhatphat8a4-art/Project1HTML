@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penny - Lịch học & Pomodoro</title>
+    <link rel="stylesheet" href="style-lichhoc.css">
+    
+</head>
+<body>
+
+    <!-- THANH MENU -->
+   <aside class="sidebar">
+        <div class="logo"><img src="Project1HTML/Project_1/logo.jpg" alt="" class="logo-img">Penny</div>
+
+        <div class="menu-group">
+        <p class="menu-title">CHUNG</p>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-home.png" alt="">Tổng quan</a>
+        </div>
+        <div class="menu-group">
+        <p class="menu-title">THỜI GIAN</p>
+        <a href="schedule.html" class="menu-item"><img src="Project1HTML/Project_1/icon-calendar.png" alt="">Lịch học &amp; Pomodoro</a>
+        </div>
+        <div class="menu-group">
+        <p class="menu-title">TIỀN BẠC</p>
+        <a href="index.html" class="menu-item active"><img src="Project1HTML/Project_1/icon-wallet.png" alt="">Chi tiêu</a>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-pie.png" alt="">Ngân sách</a>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-piggy.png" alt="">Tiết kiệm</a>
+        </div>
+        <div class="menu-group">
+        <p class="menu-title">ĐÚC KẾT</p>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-bar.png" alt="">Thống kê</a>
+        </div>
+        <div class="menu-group">
+        <p class="menu-title">HỆ THỐNG</p>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-gear.png" alt="">Cài đặt</a>
+        </div>
+
+        <div class="profile">
+            <img src="Project1HTML/Project_1/logo.jpg" alt="">
+            <div>
+                <b>Bạn</b>
+                <small>Sinh viên....</small>
+            </div>
+        </div>
+    </aside>
+    <!-- NỘI DUNG -->
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <h2>Lịch học & Pomodoro</h2>
+                <p>Quản lí thời gian của bạn</p>
+            </div>
+             <div class="header-icons">
+                <button type="button" id="btn-bell" title="Thông báo"><img src="Project1HTML/Project_1/icon-bell.png"><span id="badge" hidden></span></button> </button>
+                <button type="button" id="btn-theme" title="Sáng / Tối"><img src="Project1HTML/Project_1/icon-moon.png"></button>
+                <button type="button" id="btn-gear" title="Cài đặt"><img src="Project1HTML/Project_1/icon-gear.png"> </button>
+                <div id="panel" hidden></div>
+            </div>
+
+        
+        </header>
+
+        <!-- POMODORO -->
+        <section class="pomodoro">
+
+            <div class="pomodoro-title">
+                <h3>◴ Đồng hồ Pomodoro</h3>
+                <p>Học tập trung theo phiên, hết phiên giờ học tự được ghi lại.</p>
+            </div>
+
+            <p class="pomodoro-note">
+                Phiên học 25 phút - Nghỉ 5 phút
+            </p>
+
+            <div class="timer">
+                <div class="timer-circle">
+                    <h1 id="time">25:00</h1>
+                    <p id="timer-status">Sẵn sàng tập trung</p>
+                </div>
+            </div>
+
+            <div class="timer-buttons">
+                <button onclick="startTimer()">Bắt đầu</button>
+                <button onclick="resetTimer()">Đặt lại</button>
+            </div>
+
+        </section>
+
+        <!-- FORM -->
+        <section class="schedule-forms">
+
+            <!-- THÊM MÔN HỌC -->
+            <form class="form-card" id="class-form">
+
+                <h3>▣ Thêm môn học</h3>
+
+                <label>Tên môn</label>
+                <input type="text" name="name" required placeholder="Nhập tên môn">
+
+                <div class="form-row">
+
+                    <div>
+                        <label>Thứ</label>
+                        <select name="day">
+                            <option>Thứ 2</option>
+                            <option>Thứ 3</option>
+                            <option>Thứ 4</option>
+                            <option>Thứ 5</option>
+                            <option>Thứ 6</option>
+                            <option>Thứ 7</option>
+                            <option>Chủ nhật</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Giờ bắt đầu</label>
+                        <input type="time" name="start" required value="07:00">
+                    </div>
+
+                    <div>
+                        <label>Giờ kết thúc</label>
+                        <input type="time" name="end" required value="09:30">
+                    </div>
+
+                </div>
+
+                <label>Lặp lại</label>
+                <select name="repeat">
+                    <option>Hằng tuần</option>
+                    <option>Không lặp lại</option>
+                </select>
+
+                <button class="form-button">
+                    + Thêm vào thời khóa biểu
+                </button>
+
+            </form>
+
+            <!-- THÊM DEADLINE -->
+            <form class="form-card" id="deadline-form">
+
+                <h3>◴ Thêm deadline / lịch thi</h3>
+
+                <label>Nội dung</label>
+                <input type="text" name="title" required placeholder="Nhập nội dung deadline">
+
+                <div class="form-row">
+
+                    <div>
+                        <label>Loại</label>
+                        <select name="type">
+                            <option>Bài tập</option>
+                            <option>Kiểm tra</option>
+                            <option>Thi</option>
+                            <option>Khác</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Ngày hạn</label>
+                        <input type="date" name="date" required>
+                    </div>
+
+                    <div>
+                        <label>Giờ hạn</label>
+                        <input type="time" name="time" required value="23:59">
+                    </div>
+
+                </div>
+
+                <label>Nhắc tôi</label>
+                <select name="remind">
+                    <option>Trước 1 ngày</option>
+                    <option>Trước 2 ngày</option>
+                    <option>Trước 1 tuần</option>
+                    <option>Trước 2 tuần</option>
+                </select>
+
+                <button class="form-button">
+                    + Thêm deadline
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- THỜI KHÓA BIỂU -->
+        <section class="schedule-list">
+
+            <h3>▣ Thời khóa biểu tuần</h3>
+
+            <div id="class-list"></div>
+
+        </section>
+
+        <!-- DEADLINE -->
+        <section class="deadline-list">
+
+            <h3>▣ Deadline & lịch thi</h3>
+
+            <div id="deadline-list"></div>
+
+        </section>
+    </main>
+
+    <script src="schedule.js"></script>
+
+</body>
+</html>
