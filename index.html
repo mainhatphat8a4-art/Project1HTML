@@ -4,40 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Penny</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style-taichinh.css">
 </head>
 <body>
     <aside class="sidebar">
+        <div class="logo"><img src="Project1HTML/Project_1/logo.jpg" alt="" class="logo-img">Penny</div>
 
-        <div class="logo">Penny</div>
-
+        <div class="menu-group">
         <p class="menu-title">CHUNG</p>
-        <a href="#" class="menu-item"> Tổng quan</a>
-
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-home.png" alt="">Tổng quan</a>
+        </div>
+        <div class="menu-group">
         <p class="menu-title">THỜI GIAN</p>
-        <a href="schedule.html" class="menu-item active">
-            Lịch học & Pomodoro
-        </a>
-
+        <a href="schedule.html" class="menu-item"><img src="Project1HTML/Project_1/icon-calendar.png" alt="">Lịch học &amp; Pomodoro</a>
+        </div>
+        <div class="menu-group">
         <p class="menu-title">TIỀN BẠC</p>
-        <a href="index.html" class="menu-item"> Chi tiêu</a>
-        <a href="#" class="menu-item"> Ngân sách</a>
-        <a href="#" class="menu-item"> Tiết kiệm</a>
-
-        <p class="menu-title">BÁO CÁO</p>
-        <a href="#" class="menu-item"> Thống kê</a>
-
+        <a href="index.html" class="menu-item active"><img src="Project1HTML/Project_1/icon-wallet.png" alt="">Chi tiêu</a>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-pie.png" alt="">Ngân sách</a>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-piggy.png" alt="">Tiết kiệm</a>
+        </div>
+        <div class="menu-group">
+        <p class="menu-title">ĐÚC KẾT</p>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-bar.png" alt="">Thống kê</a>
+        </div>
+        <div class="menu-group">
         <p class="menu-title">HỆ THỐNG</p>
-        <a href="#" class="menu-item"> Cài đặt</a>
-
-        <div class="profile">
-            <span>logo*</span>
-            <div>
-                <b>Bạn</b>
-                <small>Sinh viên...</small>
-            </div>
+        <a href="#" class="menu-item"><img src="Project1HTML/Project_1/icon-gear.png" alt="">Cài đặt</a>
         </div>
 
+        <div class="profile">
+            <img src="Project1HTML/Project_1/logo.jpg" alt="">
+            <div>
+                <b>Bạn</b>
+                <small>Sinh viên....</small>
+            </div>
+        </div>
     </aside>
     <!-- Nội dung chính -->
     <main class="main">
@@ -60,17 +62,17 @@
 
             <div class="stat-card">
                 <p>Số tiền còn lại</p>
-                <h2 class="gold">0đ</h2>
+                <h2 class="gold" id="balance">0đ</h2>
             </div>
 
             <div class="stat-card">
                 <p>Tổng thu</p>
-                <h2 class="green">0đ</h2>
+                <h2 class="green" id="total-in">0đ</h2>
             </div>
 
             <div class="stat-card">
                 <p>Tổng chi</p>
-                <h2 class="red">0đ</h2>
+                <h2 class="red" id="total-out">0đ</h2>
             </div>
 
 
@@ -80,25 +82,25 @@
         </section>
 
         <!-- Ghi giao dịch -->
-        <section class="transaction">
+        <form class="transaction" id="transaction-form">
 
             <h3>Ghi giao dịch mới</h3>
 
             <div class="transaction-tabs">
-                <button class="tab">＋ Tiền thu vào</button>
-                <button class="tab selected">Khoản chi</button>
+                <button type="button" class="tab" data-type="in">＋ Tiền thu vào</button>
+                <button type="button" class="tab selected" data-type="out">Khoản chi</button>
             </div>
 
             <div class="form-grid">
 
                 <div class="form-group">
                     <label>Số tiền</label>
-                    <input type="number" placeholder="Nhập số tiền">
+                    <input type="number" name="amount" min="1" step="1" placeholder="Nhập số tiền" required>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" id="category-group">
                     <label>Danh mục</label>
-                    <select>
+                    <select name="category">
                         <option>🍜 Ăn uống</option>
                         <option>🛍 Mua sắm</option>
                         <option>🚗 Đi lại</option>
@@ -110,19 +112,19 @@
 
                 <div class="form-group">
                     <label>Ghi chú</label>
-                    <input type="text" placeholder="Nhập ghi chú">
+                    <input type="text" name="note" placeholder="Nhập ghi chú">
                 </div>
 
                 <div class="form-group">
                     <label>Ngày</label>
-                    <input type="date">
+                    <input type="date" name="date" required>
                 </div>
 
             </div>
 
-            <button class="save-button">Lưu giao dịch</button>
+            <button type="submit" class="save-button">Lưu giao dịch</button>
 
-        </section>
+        </form>
 
         <!-- Lịch sử giao dịch -->
         <section class="history">
@@ -131,17 +133,19 @@
                 <h3>Lịch sử giao dịch</h3>
 
                 <div class="filter">
-                    <button class="filter-active">Tất cả</button>
-                    <button>Tiền vào</button>
-                    <button>Tiền ra</button>
+                    <button type="button" class="filter-active" data-filter="all">Tất cả</button>
+                    <button type="button" data-filter="in">Tiền vào</button>
+                    <button type="button" data-filter="out">Tiền ra</button>
                 </div>
             </div>
 
-            <p class="empty">Chưa có giao dịch nào.</p>
+            <div id="history-list"></div>
 
         </section>
 
+
     </main>
+    <script src="chitieu.js"></script>
 
     
 </body>
