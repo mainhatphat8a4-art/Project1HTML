@@ -10,7 +10,7 @@
 </head>
 <body>
 
-  <div class="app">
+  <div class="app" id="app">
 
     <main class="main">
         <div class="view" id="thong-ke">
@@ -35,7 +35,7 @@
               <li class="expense">Chi</li>
             </ul>
           </div>
-          <ul class="chart">
+          <ul class="chart" id="moneyChart">
             <li>
               <span class="value">0</span>
               <div class="bars">
@@ -95,7 +95,7 @@
 
         <section class="card chart-card">
           <h2 class="card-title"><img class="icon" src="icon-clock.svg" alt="">Giờ học theo ngày trong tuần</h2>
-          <ul class="chart chart--week">
+          <ul class="chart chart--week" id="studyChart">
             <li>
               <span class="value">0p</span>
               <div class="bars"><div class="bar" style="--v:0"></div></div>
@@ -155,7 +155,7 @@
         <section class="card account-card">
           <div class="setting-row">
             <p class="account-info"><img class="icon" src="icon-user.svg" alt="">Đăng xuất — Quay về màn hình đăng nhập, dữ liệu vẫn được giữ</p>
-            <button class="btn btn-logout" type="button"><img class="icon" src="icon-logout.svg" alt="">Đăng xuất</button>
+            <button class="btn btn-logout" type="button" onclick="logout()"><img class="icon" src="icon-logout.svg" alt="">Đăng xuất</button>
           </div>
         </section>
 
@@ -164,11 +164,12 @@
           <p class="hint">Dữ liệu Penny nằm trên trình duyệt này. Hãy xuất file sao lưu định kỳ để đổi máy hoặc xóa cache vẫn khôi phục được toàn bộ chi tiêu, lịch học và mục tiêu.</p>
           <div class="setting-row indented">
             <p>Xuất dữ liệu — Tải file sao lưu toàn bộ dữ liệu hiện tại</p>
-            <button class="btn btn-primary" type="button">Xuất file</button>
+            <button class="btn btn-primary" type="button" onclick="exportData()">Xuất file</button>
           </div>
           <div class="setting-row indented">
             <p>Khôi phục dữ liệu — Nhập lại từ file sao lưu đã xuất trước đó</p>
-            <button class="btn btn-primary" type="button">Nhập file</button>
+            <button class="btn btn-primary" type="button" onclick="chooseFile()">Nhập file</button>
+            <input type="file" id="importFile" accept=".json" hidden onchange="importData(this)">
           </div>
         </section>
 
@@ -180,7 +181,7 @@
             <p>Trang không tải hoặc hiển thị lạ — Tải lại trang; nếu vẫn lỗi, đóng rồi mở lại trình duyệt. Dữ liệu đã lưu không bị mất khi tải lại.</p>
             <div class="setting-row">
             <p>Báo lỗi / Góp ý — Mô tả lỗi bạn gặp, Penny sẽ sao chép nội dung để bạn gửi cho nhóm phát triển.</p>
-            <button class="btn btn-primary" type="button">Báo lỗi</button>
+            <button class="btn btn-primary" type="button" onclick="reportBug()">Báo lỗi</button>
           </div>
           </div>
         </section>
@@ -189,7 +190,7 @@
           <h2 class="card-title"><img class="icon" src="icon-trash.svg" alt="">Đặt lại dữ liệu</h2>
           <div class="setting-row">
             <p>Xóa toàn bộ dữ liệu — Xóa mọi giao dịch, lịch học, deadline, ngân sách và mục tiêu để bắt đầu lại. Không khôi phục được nếu chưa xuất file sao lưu.</p>
-            <button class="btn btn-danger" type="button">Đặt lại</button>
+            <button class="btn btn-danger" type="button" onclick="resetData()">Đặt lại</button>
           </div>
         </section>
       </div>
@@ -197,5 +198,12 @@
 
     </main>
   </div>
+
+  <div id="page-dangnhap" style="display:none; padding:40px; text-align:center">
+    <p>Bạn đã đăng xuất.</p>
+    <button class="btn btn-primary" type="button" onclick="login()">Đăng nhập lại</button>
+  </div>
+
+<script src="thongke-caidat.js"></script>
 </body>
 </html>

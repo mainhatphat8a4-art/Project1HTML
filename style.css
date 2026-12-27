@@ -377,3 +377,5 @@ button:focus-visible {
     width: 20px;
  }
 }
+/* Giữ chân các cột thẳng hàng */
+.chart { align-items: flex-end; }
