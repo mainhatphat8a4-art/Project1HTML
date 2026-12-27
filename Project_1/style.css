@@ -229,7 +229,7 @@
     display:flex;
     flex-direction:row;
     margin-top:20px;
-    margin-left:20px;
+    margin-left:40px;
 }
 #title_info {
     width:700px;
@@ -324,6 +324,9 @@
     background-color:#FBF3E2;
     margin-left:20px;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    padding-left:10px;
 }
 #text_search p {
     font-family:'Be Vietnam Pro',sans-serif;
@@ -385,4 +388,267 @@
     flex-direction:row;
     gap:5px;
     cursor:pointer;
+}
+#khung_today_warning {
+    width:900px;
+    height:224px;
+    display:flex;
+    flex-direction:row;
+    gap:25px;
+    margin-top:20px;
+}
+#today {
+    width:390px;
+    height:224px;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    border-radius:20px;
+    background-color:#5C3D1E;
+    margin-left:35px;
+    padding-left:20px;
+    padding-top:20px;
+}
+#sun {
+    width:300px;
+    height:24px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    align-items:center;
+}
+#sun h1 {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:#F3E5CF;
+    margin:0;
+}
+#today h2{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:#E8D9BE;
+    margin:0;
+}
+#today h3{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:800;
+    font-size:40px;
+    color:#F0C060;
+    margin:0;
+}
+#today h4{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:14px;
+    color:#E8D9BE;
+    margin:0;
+}
+#today h5{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:14.5px;
+    color:#F3E5CF;
+    margin:0;
+}
+#today h6{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:14px;
+    color:#E8D9BE;
+    margin:0;
+}
+#warning {
+    width:390px;
+    height:244px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    border-radius:20px;
+    background-color:#FFFDF7;
+    border:1px solid#E8D9BE;
+    padding-left:20px;
+}
+#new {
+    width:300px;
+    height:24px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    padding-top:20px;
+}
+#new h1{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:#3E2A18;
+    margin:0;
+}
+#warning h2{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:14px;
+    color:#8A6D4F;
+    margin:0;
+}
+#warning h3{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:16px;
+    color:#3E2A18;
+    margin:0;
+}
+#warning h4{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:16px;
+    color:#3E2A18;
+    margin:0;
+}
+#khung_time_money {
+    width:850px;
+    height:300px;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    background-color:#FFFDF7;
+    margin-top:40px;
+    margin-left:30px;
+}
+#title_time_money {
+    width:300px;
+    height:24px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    align-items:center;
+    margin-top:20px;
+    margin-left:20px;
+}
+#title_time_money p {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:#3E2A18;
+}
+#o_quan_li{
+    width:900px;
+    height:150px;
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+    margin-left:20px;
+    margin-top:10px;
+}
+.quanli {
+    width:235px;
+    height:150px;
+    border-radius:16px;
+    background-color:#F3E5CF;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    padding-top:20px;
+    padding-left:20px;
+}
+.khung_text_quanli {
+    width:200px;
+    height:20px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    align-items:center;
+}
+.khung_text_quanli p {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:#3E2A18;
+}
+.quanli h1 {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:800;
+    font-size:34px;
+    color:#3E2A18;
+    margin:0;
+}
+#khung_vong_tron {
+    width:220px;
+    height:64px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    align-items:center
+}
+#vongtron {
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:8px solid#E8D9BE;
+}
+#khung_vong_tron p {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:13px;
+    color:#8A6D4F;
+}
+#thong_bao_nhac_nho {
+    width:900px;
+    height:260px;
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+    margin-top:20px;
+    margin-left:25px;
+}
+.khung_thongbao {
+    width:250px;
+    height:230px;
+    border-radius:20px;
+    background-color:#FFFDF7;
+    padding-top:20px;
+    padding-left:20px;
+}
+.title_thongbao {
+    width:230px;
+    height:24px;
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+    align-items:center;
+}
+.title_thongbao p {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:17px;
+    color:#3E2A18;
+}
+.khung_thongbao h1{
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:400;
+    font-size:13px;
+    color:#8A6D4F;
+}
+#khung_tao_muc {
+    width:220px;
+    height:46px;
+    border-radius:12px;
+    background-color:#C97B2D;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    margin-top:120px;
+}
+#khung_tao_muc p {
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:#FFFFFF;
+}
+#text_search input {
+    border: none;
+    background: transparent;
+    outline: none;
 }
