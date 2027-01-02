@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny — Cài đặt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="caidat">
+  <main class="main" data-title="Cài đặt" data-sub="Tài khoản của bạn">
+    <section class="card">
+      <h2>Tài khoản</h2>
+      <div class="line">
+        <p class="grow">Đăng xuất — Quay về màn hình đăng nhập, dữ liệu vẫn được giữ</p>
+        <button class="btn ghost" type="button" id="logout">Đăng xuất</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sao lưu &amp; khôi phục dữ liệu</h2>
+      <p class="hint">Dữ liệu Penny nằm trên trình duyệt này. Hãy xuất file sao lưu định kỳ để đổi máy hoặc xóa cache vẫn khôi phục được toàn bộ chi tiêu, lịch học và mục tiêu.</p>
+      <div class="row line">
+        <p class="grow">Xuất dữ liệu — Tải file sao lưu toàn bộ dữ liệu hiện tại</p>
+        <button class="btn" type="button" id="export">Xuất file</button>
+      </div>
+      <div class="row line">
+        <p class="grow">Khôi phục dữ liệu — Nhập lại từ file sao lưu đã xuất trước đó</p>
+        <button class="btn" type="button" id="import">Nhập file</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Khắc phục sự cố</h2>
+      <p class="row">Dữ liệu biến mất — Kiểm tra bạn đang mở đúng trình duyệt và thiết bị đã dùng trước đây; nếu có file sao lưu, dùng mục Khôi phục dữ liệu ở trên.</p>
+      <p class="row">Số liệu bị sai — Mở trang Chi tiêu hoặc Lịch học, xóa khoản/môn nhập sai rồi nhập lại; khoản vừa nhập nhanh có nút Hoàn tác ở Tổng quan.</p>
+      <p class="row">Trang không tải hoặc hiển thị lạ — Tải lại trang; nếu vẫn lỗi, đóng rồi mở lại trình duyệt. Dữ liệu đã lưu không bị mất khi tải lại.</p>
+      <div class="row line">
+        <p class="grow">Báo lỗi / Góp ý — Mô tả lỗi bạn gặp, Penny sẽ sao chép nội dung để bạn gửi cho nhóm phát triển.</p>
+        <button class="btn" type="button" id="report">Báo lỗi</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Đặt lại dữ liệu</h2>
+      <div class="line">
+        <p class="grow">Xóa toàn bộ dữ liệu — Xóa mọi giao dịch, lịch học, deadline, ngân sách và mục tiêu để bắt đầu lại. Không khôi phục được nếu chưa xuất file sao lưu.</p>
+        <button class="btn danger" type="button" id="wipe">Đặt lại</button>
+      </div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="caidat.js"></script>
+</body>
+</html>

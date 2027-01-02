@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny — Đăng nhập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login card">
+    <div class="brand">Penny</div>
+    <p class="hint">Nhập tên để tiếp tục. Dữ liệu được lưu trên trình duyệt này.</p>
+    <form id="login">
+      <div class="fields"><label>Tên của bạn<input id="name" maxlength="30" required></label></div>
+      <button class="btn wide">Vào Penny</button>
+    </form>
+  </main>
+  <script>
+    const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+    const input = document.getElementById("name");
+    input.value = read("penny_user") || "";
+    document.body.classList.toggle("dark", read("penny_theme") === "dark");
+    document.getElementById("login").onsubmit = e => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      localStorage.setItem("penny_user", JSON.stringify(input.value.trim()));
+      sessionStorage.setItem("penny_login", "1");
+      location.href = "index.html";
+    };
+  </script>
+</body>
+</html>

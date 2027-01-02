@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny — Ngân sách</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ngansach">
+  <main class="main" data-title="Ngân sách" data-sub="Đặt hạn mức và giữ ví trong tầm kiểm soát">
+    <section class="card">
+      <h2>Đặt hạn mức chi tiêu tháng</h2>
+      <form id="budget-form">
+        <div class="fields">
+          <label>Danh mục<select id="bdCat"></select></label>
+          <label>Hạn mức ₫/tháng<input id="bdAmount" type="number" min="1" required placeholder="Nhập hạn mức"></label>
+        </div>
+        <button class="btn wide">Lưu hạn mức</button>
+      </form>
+    </section>
+    <section class="card"><h2>Hạn mức tháng này</h2><div id="budgetList"></div></section>
+  </main>
+  <script src="common.js"></script>
+  <script src="ngansach.js"></script>
+</body>
+</html>
