@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny — Chi tiêu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chitieu">
+  <main class="main" data-title="Chi tiêu" data-sub="Ghi lại tiền vào, tiền ra">
+    <div class="stats">
+      <section class="card">Số dư<strong class="gold" id="balance"></strong></section>
+      <section class="card">Tổng thu<strong class="green" id="total-in"></strong></section>
+      <section class="card">Tổng chi<strong class="red" id="total-out"></strong></section>
+    </div>
+
+    <section class="card">
+      <h2>Thêm giao dịch</h2>
+      <div class="chips">
+        <button type="button" class="btn small tab" data-type="out" aria-pressed="true">Khoản chi</button>
+        <button type="button" class="btn small tab" data-type="in" aria-pressed="false">Tiền thu</button>
+      </div>
+      <form id="transaction-form">
+        <div class="fields">
+          <label>Số tiền (₫)<input name="amount" type="number" min="1" required></label>
+          <label id="category-group">Danh mục<select name="category" id="category"></select></label>
+          <label>Ngày<input name="date" type="date" required></label>
+          <label>Ghi chú<input name="note" placeholder="Không bắt buộc"></label>
+        </div>
+        <button class="btn wide">Lưu giao dịch</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Lịch sử</h2>
+      <div class="chips">
+        <button type="button" class="btn small filter" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="btn small filter" data-filter="in" aria-pressed="false">Thu</button>
+        <button type="button" class="btn small filter" data-filter="out" aria-pressed="false">Chi</button>
+      </div>
+      <div id="history-list"></div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="chitieu.js"></script>
+</body>
+</html>

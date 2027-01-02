@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penny — Tiết kiệm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tietkiem">
+  <main class="main" data-title="Tiết kiệm" data-sub="Tiền bạc của bạn — tích lũy cho mục tiêu">
+    <section class="card">
+      <h2>Kế hoạch tiền thông minh</h2>
+      <p class="hint">Số tiền có thể chi mỗi ngày = (số dư – chi cố định còn phải trả) ÷ số ngày đến ngày nhận tiền tiếp theo.</p>
+      <div class="fields">
+        <label>Ngày nhận tiền tiếp theo<input id="setPayday" type="date"></label>
+        <label>Chi cố định còn phải trả<input id="setFixed" type="number" min="0" placeholder="VD: 500000"></label>
+      </div>
+      <p id="planResult"></p>
+    </section>
+
+    <section class="card">
+      <h2>Tạo mục tiêu tiết kiệm</h2>
+      <form id="goal-form">
+        <div class="fields">
+          <label>Tên mục tiêu<input id="gName" required placeholder="Nhập tên mục tiêu"></label>
+          <label>Số tiền đích<input id="gTarget" type="number" min="1" required placeholder="Nhập số tiền đích"></label>
+        </div>
+        <button class="btn wide">+ Tạo mục tiêu</button>
+      </form>
+    </section>
+
+    <section class="card"><h2>Mục tiêu của bạn</h2><div id="goalList"></div></section>
+  </main>
+  <script src="common.js"></script>
+  <script src="tietkiem.js"></script>
+</body>
+</html>
